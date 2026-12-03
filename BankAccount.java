@@ -74,9 +74,11 @@ public final class BankAccount {
             throw new IllegalStateException("Превышен дневной лимит операций");
         }
 
-        this.balance = this.balance.subtract(amount);
- 
-        target.balance = target.balance.add(amount);
+        Balance newSourceBalance = this.balance.subtract(amount);
+        Balance newTargetBalance = target.balance.add(amount);
+
+        this.balance = newSourceBalance;
+        target.balance = newTargetBalance;
 
         this.withdrawnToday += amountInRublesKopecks;
     }
